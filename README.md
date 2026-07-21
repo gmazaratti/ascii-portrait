@@ -23,3 +23,12 @@ The first run downloads a ~176 MB background-removal model (one time only).
 ## Input photo tips
 
 ASCII draws with shadow, not detail. Side lighting, a plain background, and a tight crop (chin to just above the hair) matter more than any parameter. Pre-crop so the face fills the frame.
+
+## Tuning
+
+| Symptom | Fix |
+| --- | --- |
+| Wall of `@` and `%` | Background not removed, or raise `GAMMA` |
+| Washed out, barely any characters | Lower `GAMMA`, or raise `CLAHE_CLIP` |
+| Noisy, speckled skin | Lower `CLAHE_CLIP`, stronger bilateral filter |
+| Silhouette only, face unreadable | Crop tighter or raise `COLS` |
